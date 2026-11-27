@@ -1,26 +1,15 @@
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
+import { HStack, VStack } from '../components/Stack';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { ScamClassifier } from '../models/ScamClassifier';
+import { scoreHardPositives } from '../models/ScamSignals';
 import globalStyles from '../styles';
-import { HStack, VStack } from '../components/Stack';
 import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
 import TalkingToThemView from './Components/TalkingToThemView';
 import TrustedContactsView from './Components/TrustedContactsView';
-
-const keywords: string[] = ["scam", "winning", "money", "prize", "urgent", "click", "link", "bank", "account", "password", "lottery", "transfer", "bitcoin", "crypto"];
-
-function checkForKeywords(input: string): number {
-  let numKeywords = 0;
-  for (const word of keywords) {
-    if (input.toLocaleLowerCase().includes(word)) {
-      numKeywords++;
-    }
-  }
-  return numKeywords / keywords.length;
-}
 
 export default function Index() {
   const [text, setText] = useState('');
@@ -36,7 +25,8 @@ export default function Index() {
 
     if (inputText.trim().length !== 0) {
       const result = classifier.predict(inputText);
-      const score = result.score + checkForKeywords(inputText);
+      const hardPositives = scoreHardPositives(inputText);
+      const score = result.score + hardPositives.score;
       // Sigmoid function to convert score to probability
       const prob = 1 / (1 + Math.exp(-score));
       setIsScam(prob >= 0.5);
@@ -59,7 +49,7 @@ export default function Index() {
       } else {
         Alert.alert('Clipboard Empty', 'No copied text was found on your clipboard to paste.');
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Could not read from clipboard.');
     }
   };
