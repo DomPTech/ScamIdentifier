@@ -16,7 +16,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.0.25",
     "expo-ai-kit": "^0.19.0",
-    "expo-clipboard": "^58.0.4",
+    "expo-clipboard": "~57.0.2",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
