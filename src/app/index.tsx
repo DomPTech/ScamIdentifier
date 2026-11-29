@@ -2,10 +2,12 @@ import * as Clipboard from 'expo-clipboard';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
 import { HStack, VStack } from '../components/Stack';
+import { useImageToText } from '../hooks/useImageToText';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { ScamClassifier } from '../models/ScamClassifier';
 import { scoreHardPositives } from '../models/ScamSignals';
 import globalStyles from '../styles';
+import ImageToTextButton from './Components/ImageToTextButton';
 import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
 import TalkingToThemView from './Components/TalkingToThemView';
@@ -38,6 +40,7 @@ export default function Index() {
   }, [classifier]);
 
   const speech = useSpeechToText(handleTextChange);
+  const image = useImageToText(handleTextChange);
   const { width } = useWindowDimensions();
   const isNarrow = width < 480;
 
@@ -57,6 +60,29 @@ export default function Index() {
   const handleClear = () => {
     handleTextChange('');
   };
+
+  const actionButtons = (
+    <>
+      {speech.supported && (
+        <SpeechToTextButton
+          status={speech.status}
+          style={styles.actionButton}
+          textStyle={styles.actionButtonText}
+          onStart={speech.start}
+          onStop={speech.stop}
+        />
+      )}
+      <Pressable style={[styles.actionButton, styles.outlineButton]} onPress={handlePaste}>
+        <Text style={[styles.actionButtonText, styles.outlineButtonText]}>Paste Copied Message</Text>
+      </Pressable>
+      <ImageToTextButton
+        status={image.status}
+        style={[styles.actionButton, styles.outlineButton]}
+        textStyle={[styles.actionButtonText, styles.outlineButtonText]}
+        onPress={image.pick}
+      />
+    </>
+  );
 
   return (
     <ScrollView style={{flex: 1}} contentContainerStyle={globalStyles.container} keyboardShouldPersistTaps="handled">
@@ -84,38 +110,12 @@ export default function Index() {
       <Text style={[globalStyles.heading, { marginTop: 20, marginLeft: 20, marginRight: 20 }]}>Check a suspicious text, email, social message, phone number, link description, or voicemail summary</Text>
 
       {isNarrow ? (
-        <VStack spacing={10} style={styles.actionGroup}>
-          {speech.supported && (
-            <SpeechToTextButton
-              status={speech.status}
-              style={styles.actionButton}
-              textStyle={styles.actionButtonText}
-              onStart={speech.start}
-              onStop={speech.stop}
-            />
-          )}
-          <Pressable style={[styles.actionButton, styles.outlineButton]} onPress={handlePaste}>
-            <Text style={[styles.actionButtonText, styles.outlineButtonText]}>Paste Copied Message</Text>
-          </Pressable>
-        </VStack>
+        <VStack spacing={10} style={styles.actionGroup}>{actionButtons}</VStack>
       ) : (
-        <HStack spacing={10} style={styles.actionGroup}>
-          {speech.supported && (
-            <SpeechToTextButton
-              status={speech.status}
-              style={styles.actionButton}
-              textStyle={styles.actionButtonText}
-              onStart={speech.start}
-              onStop={speech.stop}
-            />
-          )}
-          <Pressable style={[styles.actionButton, styles.outlineButton]} onPress={handlePaste}>
-            <Text style={[styles.actionButtonText, styles.outlineButtonText]}>Paste Copied Message</Text>
-          </Pressable>
-        </HStack>
+        <HStack spacing={10} style={styles.actionGroup}>{actionButtons}</HStack>
       )}
-      {speech.error !== null && (
-        <Text style={styles.speechError}>{speech.error}</Text>
+      {(speech.error ?? image.error) !== null && (
+        <Text style={styles.speechError}>{speech.error ?? image.error}</Text>
       )}
 
       <TextInput

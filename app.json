@@ -33,14 +33,20 @@
           "imageWidth": 76
         }
       ],
-      ["expo-ai-kit", { "vision" : true }],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos so you can scan suspicious images for scams."
+        }
+      ],
       [
         "expo-speech-recognition",
         {
           "microphonePermission": "Allow $(PRODUCT_NAME) to use the microphone so you can speak your message instead of typing.",
           "speechRecognitionPermission": "Allow $(PRODUCT_NAME) to use speech recognition so you can speak your message instead of typing."
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
