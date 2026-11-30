@@ -2,7 +2,7 @@
 *  the domain ending is more likely to be trustworthy. 
 */
 export default function urlTest(message: string) {
-    for (const word in message.split(/\s+/)) {
+    for (const word of message.split(/\s+/)) {
         if (URL.canParse(word)) {
             const link = new URL(word);
             const hostname = link.hostname.toLocaleLowerCase();
@@ -11,6 +11,7 @@ export default function urlTest(message: string) {
             } else {
                 return false;
             }
-        }
+        } 
     }
+    return null;
 }
