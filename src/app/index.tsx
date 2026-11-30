@@ -10,7 +10,7 @@ import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
 import TalkingToThemView from './Components/TalkingToThemView';
 import TrustedContactsView from './Components/TrustedContactsView';
-import urlTest from './urlTest';
+import urlTest from '../utils/urlTest';
 
 export default function Index() {
   const [text, setText] = useState('');
