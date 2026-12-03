@@ -45,3 +45,8 @@ export function analyzeImage(imageUri: string): Promise<string> {
     getWorker().postMessage({ id, imageUri });
   });
 }
+
+// Web doesn't need the host
+export function MirageHost() {
+  return null;
+}

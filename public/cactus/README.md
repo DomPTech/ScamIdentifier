@@ -1,5 +1,6 @@
-# Cactus assets (web)
+# Mirage (Cactus WASM)
 
-`cactus.js`, `cactus.wasm` and `mirage.cact` are loaded by `src/workers/mirageWorker.ts`.
+`mirage.js` reads text from images with `cactus.js`, `cactus.wasm` and `mirage.cact`.
+Web runs it in `src/workers/mirageWorker.ts`; mobile runs `mirage.html` in a hidden WebView (`plugins/withMirageAssets.js` bundles this folder).
 
-Source: https://huggingface.co/Cactus-Compute/mirage/tree/main
+Engine and weights: https://huggingface.co/Cactus-Compute/mirage/tree/main
