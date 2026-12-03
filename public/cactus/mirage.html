@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Hidden page the mobile app loads in a WebView to run Mirage (see src/models/mirage.native.tsx) -->
+<script src="cactus.js"></script>
+<script src="mirage.js"></script>
+<script>
+  const reply = (message) => window.ReactNativeWebView.postMessage(JSON.stringify(message));
+
+  // Called by the app via injectJavaScript
+  window.describe = (id, imageUri) =>
+    Mirage.describe(imageUri, '').then(
+      (text) => reply({ id, text }),
+      (error) => reply({ id, error: String(error) }),
+    );
+
+  reply({ ready: true });
+</script>

@@ -108,8 +108,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 20,
     maxHeight: '80%',
-    maxWidth: '80%',
-    marginHorizontal: '10%',
+    maxWidth: '90%',
+    marginHorizontal: '5%',
     marginVertical: '10%',
   },
 });
