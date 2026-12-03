@@ -12,11 +12,13 @@ import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
 import TalkingToThemView from './Components/TalkingToThemView';
 import TrustedContactsView from './Components/TrustedContactsView';
+import urlTest from '../utils/urlTest';
 
 export default function Index() {
   const [text, setText] = useState('');
   const [isScam, setIsScam] = useState<boolean | null>(null);
   const [probability, setProbability] = useState<number | null>(null);
+  const [trustedDomain, setTrustedDomain] = useState<boolean | null>(null);
   const [contactsModalVisible, setContactsModalVisible] = useState(false);
   const [talkingModalVisible, setTalkingModalVisible] = useState(false);
 
@@ -33,9 +35,11 @@ export default function Index() {
       const prob = 1 / (1 + Math.exp(-score));
       setIsScam(prob >= 0.5);
       setProbability(prob);
+      setTrustedDomain(urlTest(inputText));
     } else {
       setIsScam(null);
       setProbability(null);
+      setTrustedDomain(null);
     }
   }, [classifier]);
 
@@ -149,6 +153,9 @@ export default function Index() {
             <Text style={globalStyles.contactsButtonText}>Ask Trusted Contacts</Text>
           </Pressable>
         </VStack>
+      )}
+      {trustedDomain !== null && (
+        <Text>Trusted domain: {trustedDomain ? 'true' : 'false'}</Text>
       )}
     </ScrollView>
   );

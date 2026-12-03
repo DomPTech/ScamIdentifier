@@ -16,6 +16,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "cactus-react-native": "^1.13.1",
     "expo": "~58.0.25",
+    "expo-ai-kit": "^0.19.0",
     "expo-asset": "~58.0.21",
     "expo-clipboard": "^58.0.4",
     "expo-constants": "~58.0.16",
