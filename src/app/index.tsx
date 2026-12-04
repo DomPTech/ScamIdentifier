@@ -1,18 +1,18 @@
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
+import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
 import { HStack, VStack } from '../components/Stack';
 import { useImageToText } from '../hooks/useImageToText';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { ScamClassifier } from '../models/ScamClassifier';
 import { scoreHardPositives } from '../models/ScamSignals';
 import globalStyles from '../styles';
+import urlTest from '../utils/urlTest';
 import ImageToTextButton from './Components/ImageToTextButton';
 import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
 import TalkingToThemView from './Components/TalkingToThemView';
 import TrustedContactsView from './Components/TrustedContactsView';
-import urlTest from '../utils/urlTest';
 
 export default function Index() {
   const [text, setText] = useState('');
@@ -89,75 +89,77 @@ export default function Index() {
   );
 
   return (
-    <ScrollView style={{flex: 1}} contentContainerStyle={globalStyles.container} keyboardShouldPersistTaps="handled">
-      <Text style={globalStyles.title}>Check Before You Act</Text>
-      <TalkingToThemButton onPress={() => setTalkingModalVisible(true)}/>
-    
-      <Modal
-        visible={contactsModalVisible}
-        animationType='fade'
-        transparent={true}
-        onRequestClose={() => setContactsModalVisible(false)}
-      >
-        <TrustedContactsView message={text} onClose={() => setContactsModalVisible(false)}/>
-      </Modal>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{flex: 1}}>
+      <ScrollView style={{flex: 1}} contentContainerStyle={globalStyles.container} keyboardShouldPersistTaps="handled">
+        <Text style={globalStyles.title}>Check Before You Act</Text>
+        <TalkingToThemButton onPress={() => setTalkingModalVisible(true)}/>
+      
+        <Modal
+          visible={contactsModalVisible}
+          animationType='fade'
+          transparent={true}
+          onRequestClose={() => setContactsModalVisible(false)}
+        >
+          <TrustedContactsView message={text} onClose={() => setContactsModalVisible(false)}/>
+        </Modal>
 
-      <Modal
-        visible={talkingModalVisible}
-        animationType='fade'
-        transparent={true}
-        onRequestClose={() => setTalkingModalVisible(false)}
-      >
-        <TalkingToThemView onClose={() => setTalkingModalVisible(false)} />
-      </Modal>
+        <Modal
+          visible={talkingModalVisible}
+          animationType='fade'
+          transparent={true}
+          onRequestClose={() => setTalkingModalVisible(false)}
+        >
+          <TalkingToThemView onClose={() => setTalkingModalVisible(false)} />
+        </Modal>
 
-      <Text style={[globalStyles.heading, { marginTop: 20, marginLeft: 20, marginRight: 20 }]}>Check a suspicious text, email, social message, phone number, link description, or voicemail summary</Text>
+        <Text style={[globalStyles.heading, { marginTop: 20, marginLeft: 20, marginRight: 20 }]}>Check a suspicious text, email, social message, phone number, link description, or voicemail summary</Text>
 
-      {isNarrow ? (
-        <VStack spacing={10} style={styles.actionGroup}>{actionButtons}</VStack>
-      ) : (
-        <HStack spacing={10} style={styles.actionGroup}>{actionButtons}</HStack>
-      )}
-      {(speech.error ?? image.error) !== null && (
-        <Text style={styles.speechError}>{speech.error ?? image.error}</Text>
-      )}
+        {isNarrow ? (
+          <VStack spacing={10} style={styles.actionGroup}>{actionButtons}</VStack>
+        ) : (
+          <HStack spacing={10} style={styles.actionGroup}>{actionButtons}</HStack>
+        )}
+        {(speech.error ?? image.error) !== null && (
+          <Text style={styles.speechError}>{speech.error ?? image.error}</Text>
+        )}
 
-      <TextInput
-        style={[globalStyles.input, globalStyles.mainInput]}
-        onChangeText={handleTextChange}
-        value={text}
-        placeholder="Or type message here..."
-        placeholderTextColor="#555"
-        multiline={true}
-        numberOfLines={6}
-      />
+        <TextInput
+          style={[globalStyles.input, globalStyles.mainInput]}
+          onChangeText={handleTextChange}
+          value={text}
+          placeholder="Or type message here..."
+          placeholderTextColor="#555"
+          multiline={true}
+          numberOfLines={6}
+        />
 
-      {text.length > 0 && (
-        <Pressable style={styles.clearButton} onPress={handleClear}>
-          <Text style={styles.clearButtonText}>Clear Message</Text>
-        </Pressable>
-      )}
-
-      {isScam !== null && (
-        <Text style={isScam ? globalStyles.resultScam : globalStyles.resultSafe}>{
-          isScam ? 'This is very likely a scam. Please check with someone you trust.' : 'This may not be a scam, but proceed with caution.'
-        }</Text>
-      )}
-      {probability !== null && (
-        <VStack align="center" spacing={0} style={{ padding: 10 }}>
-          <Text>
-            Confidence: {(probability * 100).toFixed(1)}%
-          </Text>
-
-          <Pressable style={globalStyles.contactsButton} onPress={() => setContactsModalVisible(true)}>
-            <Text style={globalStyles.contactsButtonText}>Ask Trusted Contacts</Text>
+        {text.length > 0 && (
+          <Pressable style={styles.clearButton} onPress={handleClear}>
+            <Text style={styles.clearButtonText}>Clear Message</Text>
           </Pressable>
-        </VStack>
-      )}
-      {trustedDomain !== null && (
-        <Text>Trusted domain: {trustedDomain ? 'true' : 'false'}</Text>
-      )}
-    </ScrollView>
+        )}
+
+        {isScam !== null && (
+          <Text style={isScam ? globalStyles.resultScam : globalStyles.resultSafe}>{
+            isScam ? 'This is very likely a scam. Please check with someone you trust.' : 'This may not be a scam, but proceed with caution.'
+          }</Text>
+        )}
+        {probability !== null && (
+          <VStack align="center" spacing={0} style={{ padding: 10 }}>
+            <Text>
+              Confidence: {(probability * 100).toFixed(1)}%
+            </Text>
+
+            <Pressable style={globalStyles.contactsButton} onPress={() => setContactsModalVisible(true)}>
+              <Text style={globalStyles.contactsButtonText}>Ask Trusted Contacts</Text>
+            </Pressable>
+          </VStack>
+        )}
+        {trustedDomain !== null && (
+          <Text>Trusted domain: {trustedDomain ? 'true' : 'false'}</Text>
+        )}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
