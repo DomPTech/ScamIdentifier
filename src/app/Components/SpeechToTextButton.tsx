@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import type { SpeechStatus } from '../../hooks/useSpeechToText';
+import { SpeechStatus } from '../../hooks/useSpeechToText';
 
 interface Props {
     status: SpeechStatus;
@@ -13,7 +13,7 @@ interface Props {
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const SpeechToTextButton = ({ status, style, textStyle, onStart, onStop }: Props) => {
-    const listening = status === 'listening';
+    const listening = status === SpeechStatus.LISTENING;
     const [pulse] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
@@ -33,7 +33,7 @@ const SpeechToTextButton = ({ status, style, textStyle, onStart, onStop }: Props
 
     const scale = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] });
     const label =
-        status === 'preparing'
+        status === SpeechStatus.PREPARING
             ? 'Getting voice ready…'
             : listening
                 ? 'Listening… tap when done'
@@ -42,7 +42,7 @@ const SpeechToTextButton = ({ status, style, textStyle, onStart, onStop }: Props
         <AnimatedPressable
             style={[style, listening && styles.listening, { transform: [{ scale }] }]}
             onPress={listening ? onStop : onStart}
-            disabled={status === 'preparing'}
+            disabled={status === SpeechStatus.PREPARING}
         >
             <Text style={textStyle}>{label}</Text>
         </AnimatedPressable>
