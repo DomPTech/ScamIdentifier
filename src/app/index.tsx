@@ -158,6 +158,8 @@ export default function Index() {
         {trustedDomain !== null && (
           <Text>Trusted domain: {trustedDomain ? 'true' : 'false'}</Text>
         )}
+
+        <Text style={styles.disclaimerText}>This only looks for patterns commonly associated with scams. It is not 100% accurate and should not be considered a guarantee of safety. Always check with people you trust if you are unsure.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -215,5 +217,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     marginBottom: 10,
+  },
+  disclaimerText: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#645d5d',
+    fontStyle: 'italic',
+    marginLeft: "5%",
+    marginRight: "5%",
   },
 });
