@@ -10,9 +10,7 @@ export default function urlTest(message: string) {
         if (URL.canParse(word)) {
             const link = new URL(word);
             const hostname = link.hostname.toLocaleLowerCase();
-            if (hostname.endsWith('.edu') || hostname.endsWith('.gov') || hostname.endsWith('.mil')) {
-                urlScore += 0;
-            } else {
+            if (!(hostname.endsWith('.edu') || hostname.endsWith('.gov') || hostname.endsWith('.mil'))) {
                 urlScore++;
             }
             for (const c of hostname) {
