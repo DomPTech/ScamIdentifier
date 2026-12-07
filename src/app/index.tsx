@@ -18,7 +18,7 @@ export default function Index() {
   const [text, setText] = useState('');
   const [isScam, setIsScam] = useState<boolean | null>(null);
   const [probability, setProbability] = useState<number | null>(null);
-  const [trustedDomain, setTrustedDomain] = useState<boolean | null>(null);
+  const [urlScore, setUrlScore] = useState<number | null>(null);
   const [contactsModalVisible, setContactsModalVisible] = useState(false);
   const [talkingModalVisible, setTalkingModalVisible] = useState(false);
 
@@ -35,11 +35,11 @@ export default function Index() {
       const prob = 1 / (1 + Math.exp(-score));
       setIsScam(prob >= 0.5);
       setProbability(prob);
-      setTrustedDomain(urlTest(inputText));
+      setUrlScore(urlTest(inputText));
     } else {
       setIsScam(null);
       setProbability(null);
-      setTrustedDomain(null);
+      setUrlScore(null);
     }
   }, [classifier]);
 
@@ -155,8 +155,8 @@ export default function Index() {
             </Pressable>
           </VStack>
         )}
-        {trustedDomain !== null && (
-          <Text>Trusted domain: {trustedDomain ? 'true' : 'false'}</Text>
+        {urlScore !== null && (
+          <Text>URL score: {urlScore}</Text>
         )}
 
         <Text style={styles.disclaimerText}>This only looks for patterns commonly associated with scams. It is not 100% accurate and should not be considered a guarantee of safety. Always check with people you trust if you are unsure.</Text>
