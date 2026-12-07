@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Hidden page the mobile app loads in a WebView to run Cactus -->
+<script src="cactus.js"></script>
+<script src="runtime.js"></script>
+<script>
+  const reply = (message) => window.ReactNativeWebView.postMessage(JSON.stringify(message));
+
+  // Called by the app via injectJavaScript, method is a Cactus function name
+  window.call = (id, method, args) =>
+    Cactus[method]('', ...args).then(
+      (result) => reply({ id, result }),
+      (error) => reply({ id, error: String(error) }),
+    );
+
+  Cactus.preload('').catch(() => {});
+  reply({ ready: true });
+</script>

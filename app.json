@@ -12,7 +12,8 @@
       "infoPlist": {
         "NSSpeechRecognitionUsageDescription": "Allow $(PRODUCT_NAME) to use speech recognition so you can speak your message instead of typing.",
         "NSMicrophoneUsageDescription": "Allow $(PRODUCT_NAME) to use the microphone so you can speak your message instead of typing."
-      }
+      },
+      "bundleIdentifier": "com.cheezum.scamidentifier"
     },
     "android": {
       "adaptiveIcon": {
@@ -54,7 +55,7 @@
           "speechRecognitionPermission": "Allow $(PRODUCT_NAME) to use speech recognition so you can speak your message instead of typing."
         }
       ],
-      "./plugins/withMirageAssets",
+      "./plugins/withCactusAssets",
       "expo-image",
       "expo-web-browser"
     ],

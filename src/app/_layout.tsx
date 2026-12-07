@@ -1,11 +1,11 @@
 import { Stack } from "expo-router";
-import { MirageHost } from "../models/mirage";
+import { CactusHost } from "../models/cactus/index";
 
 export default function RootLayout() {
   return (
     <>
       <Stack screenOptions={{ headerShown: false }}/>
-      <MirageHost />
+      <CactusHost />
     </>
   );
 }
