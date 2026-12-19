@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, FlatList, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { addContact, getContacts, MAX_CONTACTS, removeContact, TrustedContact } from '../../storage/trustedContacts';
-import globalStyles from '../../styles';
 import { HStack, VStack } from '../../components/Stack';
+import { addContact, getContacts, MAX_CONTACTS, removeContact, TrustedContact } from '../../storage/trustedContacts';
+import { GlobalStyles } from '../../styles';
 
 interface Props {
   message: string;
@@ -63,10 +63,10 @@ export default function TrustedContactsView({ message, onClose }: Props) {
   }
 
   return (
-    <View style={globalStyles.overlay}>
-      <View style={globalStyles.sheet}>
+    <View style={GlobalStyles.overlay}>
+      <View style={GlobalStyles.sheet}>
         <HStack align="center" justify="space-between" style={styles.header}>
-          <Text style={[globalStyles.heading, styles.title]}>
+          <Text style={[GlobalStyles.heading, styles.title]}>
             Click a Trusted Contact to ask about your Message
           </Text>
           <Pressable onPress={onClose} hitSlop={12}>
@@ -96,16 +96,16 @@ export default function TrustedContactsView({ message, onClose }: Props) {
 
         {contacts.length < MAX_CONTACTS && (
           <VStack spacing={0} style={styles.form}>
-            <Text style={globalStyles.subheading}>Add a contact</Text>
+            <Text style={GlobalStyles.subheading}>Add a contact</Text>
             <TextInput
-              style={globalStyles.input}
+              style={GlobalStyles.input}
               placeholder="Name"
               placeholderTextColor="#888"
               value={name}
               onChangeText={setName}
             />
             <TextInput
-              style={globalStyles.input}
+              style={GlobalStyles.input}
               placeholder="Phone number"
               placeholderTextColor="#888"
               value={phone}
@@ -114,13 +114,13 @@ export default function TrustedContactsView({ message, onClose }: Props) {
             />
             <Pressable
               style={[
-                globalStyles.primaryButton,
-                (saving || !name.trim() || !phone.trim()) && globalStyles.primaryButtonDisabled,
+                GlobalStyles.primaryButton,
+                (saving || !name.trim() || !phone.trim()) && GlobalStyles.primaryButtonDisabled,
               ]}
               onPress={handleAdd}
               disabled={saving || !name.trim() || !phone.trim()}
             >
-              <Text style={globalStyles.primaryButtonText}>Save</Text>
+              <Text style={GlobalStyles.primaryButtonText}>Save</Text>
             </Pressable>
           </VStack>
         )}

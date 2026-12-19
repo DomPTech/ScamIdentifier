@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-const styles = StyleSheet.create({
+export const GlobalStyles = StyleSheet.create({
   // Layout
   container: {
     flex: 1,
@@ -113,5 +113,3 @@ const styles = StyleSheet.create({
     marginVertical: '10%',
   },
 });
-
-export default styles;

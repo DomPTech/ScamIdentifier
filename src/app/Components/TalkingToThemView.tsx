@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import globalStyles from '../../styles';
 import { VStack } from '../../components/Stack';
+import { GlobalStyles } from '../../styles';
 
 interface Props {
     onClose: () => void;
@@ -8,8 +8,8 @@ interface Props {
 
 export default function TalkingToThemView({onClose}: Props) {
     return (
-        <View style={globalStyles.overlay}>
-            <View style={globalStyles.sheet}>
+        <View style={GlobalStyles.overlay}>
+            <View style={GlobalStyles.sheet}>
                 <VStack spacing={0} style={{padding: 25}}>
                     <Text style={{fontSize: 12, fontFamily: 'arial', color: '#c32323', fontWeight: 'bold'}} >LIVE CALL SAFETY</Text>
                     <Text style={styles.header}>Pause the conversation now.</Text>

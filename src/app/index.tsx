@@ -6,8 +6,8 @@ import { useImageToText } from '../hooks/useImageToText';
 import { useSpeechToText } from '../hooks/useSpeechToText';
 import { ScamClassifier } from '../models/ScamClassifier';
 import { scoreHardPositives } from '../models/ScamSignals';
-import globalStyles from '../styles';
 // import urlTest from '../utils/urlTest';
+import { GlobalStyles } from '../styles';
 import ImageToTextButton from './Components/ImageToTextButton';
 import SpeechToTextButton from './Components/SpeechToTextButton';
 import TalkingToThemButton from './Components/TalkingToThemButton';
@@ -90,8 +90,8 @@ export default function Index() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{flex: 1}}>
-      <ScrollView style={{flex: 1}} contentContainerStyle={globalStyles.container} keyboardShouldPersistTaps="handled">
-        <Text style={globalStyles.title}>Check Before You Act</Text>
+      <ScrollView style={{flex: 1}} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
+        <Text style={GlobalStyles.title}>Check Before You Act</Text>
         <TalkingToThemButton onPress={() => setTalkingModalVisible(true)}/>
       
         <Modal
@@ -112,7 +112,7 @@ export default function Index() {
           <TalkingToThemView onClose={() => setTalkingModalVisible(false)} />
         </Modal>
 
-        <Text style={[globalStyles.heading, { marginTop: 20, marginLeft: 20, marginRight: 20 }]}>Check a suspicious text, email, social message, phone number, link description, or voicemail summary</Text>
+        <Text style={[GlobalStyles.heading, { marginTop: 20, marginLeft: 20, marginRight: 20 }]}>Check a suspicious text, email, social message, phone number, link description, or voicemail summary</Text>
 
         {isNarrow ? (
           <VStack spacing={10} style={styles.actionGroup}>{actionButtons}</VStack>
@@ -124,7 +124,7 @@ export default function Index() {
         )}
 
         <TextInput
-          style={[globalStyles.input, globalStyles.mainInput]}
+          style={[GlobalStyles.input, GlobalStyles.mainInput]}
           onChangeText={handleTextChange}
           value={text}
           placeholder="Or type message here..."
@@ -140,7 +140,7 @@ export default function Index() {
         )}
 
         {isScam !== null && (
-          <Text style={isScam ? globalStyles.resultScam : globalStyles.resultSafe}>{
+          <Text style={isScam ? GlobalStyles.resultScam : GlobalStyles.resultSafe}>{
             isScam ? 'This is very likely a scam. Please check with someone you trust.' : 'This may not be a scam, but proceed with caution.'
           }</Text>
         )}
@@ -150,14 +150,17 @@ export default function Index() {
               Confidence: {(probability * 100).toFixed(1)}%
             </Text>
 
-            <Pressable style={globalStyles.contactsButton} onPress={() => setContactsModalVisible(true)}>
-              <Text style={globalStyles.contactsButtonText}>Ask Trusted Contacts</Text>
+            <Pressable style={GlobalStyles.contactsButton} onPress={() => setContactsModalVisible(true)}>
+              <Text style={GlobalStyles.contactsButtonText}>Ask Trusted Contacts</Text>
             </Pressable>
           </VStack>
         )}
+        
         {/* {urlScore !== null && (
           <Text>URL score: {urlScore}</Text>
         )} */}
+
+        <Text style={styles.disclaimerText}>This only looks for patterns commonly associated with scams. It is not 100% accurate and should not be considered a guarantee of safety. Always check with people you trust if you are unsure.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -215,5 +218,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     marginBottom: 10,
+  },
+  disclaimerText: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#645d5d',
+    fontStyle: 'italic',
+    marginLeft: "5%",
+    marginRight: "5%",
   },
 });
