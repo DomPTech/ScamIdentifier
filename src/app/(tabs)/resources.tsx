@@ -1,7 +1,8 @@
-import { Text, ScrollView, StyleSheet, FlatList } from 'react-native';
+import { Text, ScrollView, StyleSheet } from 'react-native';
 import { VStack } from '../../components/Stack';
 import { GlobalStyles } from '@/styles';
 import { Link, type Href } from 'expo-router';
+import Grid from '@/components/Grid';
 
 interface ResourceProps {
   title: string;
@@ -55,8 +56,8 @@ const phoneNumbers: ResourceProps[] = [
 
 
 const ResourceCard = ({ title, description, link }: ResourceProps) => (
-  <VStack>
-    <Link href={link} style={styles.websiteLink}>{title}</Link>
+  <VStack style={styles.card}>
+    <Link href={link} style={styles.websiteLink}>{title + " " + (link.toString().includes('tel') ? '☎︎' : '→')}</Link>
     <Text style={styles.description}>{description}</Text>
   </VStack>
 );
@@ -65,20 +66,22 @@ export default function ResourcesView() {
   return <ScrollView style={{ flex: 1 }} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
     <Text style={GlobalStyles.title}>Resources</Text>
     <Text style={GlobalStyles.heading}>Website Links</Text>
-    <FlatList
+    <Grid
       data={websites}
       renderItem={({ item }) => <ResourceCard {...item} />}
       keyExtractor={item => item.title}
-      scrollEnabled={false}
-      // numColumns={2}
+      itemWidth={300}
+      gap={20}
     />
+
     <Text style={GlobalStyles.heading}>Phone Numbers</Text>
-    <FlatList
+
+    <Grid
       data={phoneNumbers}
       renderItem={({ item }) => <ResourceCard {...item} />}
       keyExtractor={item => item.title}
-      scrollEnabled={false}
-      // numColumns={2}
+      itemWidth={300}
+      gap={20}
     />
   </ScrollView>;
 }
@@ -93,5 +96,12 @@ const styles = StyleSheet.create({
   },
   description: {
     marginBottom: 20,
+  },
+  card: {
+    backgroundColor: "#fff",
+    padding: 16,
+    borderRadius: 8,
+    borderWidth: 0.5,
+    height: 150,
   }
 });
