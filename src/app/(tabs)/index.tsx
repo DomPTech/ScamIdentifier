@@ -1,18 +1,18 @@
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
-import { HStack, VStack } from '../components/Stack';
-import { useImageToText } from '../hooks/useImageToText';
-import { useSpeechToText } from '../hooks/useSpeechToText';
-import { ScamClassifier } from '../models/ScamClassifier';
-import { scoreHardPositives } from '../models/ScamSignals';
+import { HStack, VStack } from '../../components/Stack';
+import { useImageToText } from '../../hooks/useImageToText';
+import { useSpeechToText } from '../../hooks/useSpeechToText';
+import { ScamClassifier } from '../../models/ScamClassifier';
+import { scoreHardPositives } from '../../models/ScamSignals';
 // import urlTest from '../utils/urlTest';
-import { GlobalStyles } from '../styles';
-import ImageToTextButton from './Components/ImageToTextButton';
-import SpeechToTextButton from './Components/SpeechToTextButton';
-import TalkingToThemButton from './Components/TalkingToThemButton';
-import TalkingToThemView from './Components/TalkingToThemView';
-import TrustedContactsView from './Components/TrustedContactsView';
+import { GlobalStyles } from '../../styles';
+import ImageToTextButton from '../Components/ImageToTextButton';
+import SpeechToTextButton from '../Components/SpeechToTextButton';
+import TalkingToThemButton from '../Components/TalkingToThemButton';
+import TalkingToThemView from '../Components/TalkingToThemView';
+import TrustedContactsView from '../Components/TrustedContactsView';
 
 export default function Index() {
   const [text, setText] = useState('');
@@ -90,10 +90,10 @@ export default function Index() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{flex: 1}}>
-      <ScrollView style={{flex: 1}} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
         <Text style={GlobalStyles.title}>Check Before You Act</Text>
         <TalkingToThemButton onPress={() => setTalkingModalVisible(true)}/>
-      
+
         <Modal
           visible={contactsModalVisible}
           animationType='fade'
@@ -155,7 +155,7 @@ export default function Index() {
             </Pressable>
           </VStack>
         )}
-        
+
         {/* {urlScore !== null && (
           <Text>URL score: {urlScore}</Text>
         )} */}

@@ -5,7 +5,7 @@ export const GlobalStyles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "flex-start",
     padding: 10,
   },
 
@@ -15,6 +15,7 @@ export const GlobalStyles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#000000',
     marginBottom: 10,
+    marginTop: '3%',
   },
   heading: {
     fontSize: 18,
