@@ -1,21 +1,85 @@
-import { Text, ScrollView, StyleSheet } from 'react-native';
+import { Text, ScrollView, StyleSheet, FlatList } from 'react-native';
+import { VStack } from '../../components/Stack';
 import { GlobalStyles } from '@/styles';
-import { Link } from 'expo-router';
+import { Link, type Href } from 'expo-router';
+
+interface ResourceProps {
+  title: string;
+  description: string;
+  link: Href;
+}
+
+const websites: ResourceProps[] = [
+  {
+    title: 'Check Before You Act',
+    description: 'The Tennessee Elder Justice Coalition created this website to help protect older citizens and provide them with the resources they need.',
+    link: 'https://checkbeforeyouacttn.org/'
+  },
+  {
+    title: 'FBI Internet Crime Complaint Center',
+    description: 'Report cyber-enabled scams, cryptocurrency fraud, and other internet crime.',
+    link: 'https://www.ic3.gov'
+  },
+  {
+    title: 'Federal Trade Comission',
+    description: 'Report scams, deceptive practices, and consumer fraud to help identify patterns.',
+    link: 'https://reportfraud.ftc.gov'
+  },
+  {
+    title: 'AARP Fraud Watch Network',
+    description: 'Learn how to spot scams and get guidance if you or someone you know has been targeted.',
+    link: 'https://www.aarp.org/money/scams-fraud/about-fraud-watch-network/'
+  },
+  {
+    title: 'SafeSeniorTN',
+    description: 'Find Tennessee-focused information about online fraud, healthcare fraud, financial exploitation, personal safety, and Silver Alerts.',
+    link: 'https://www.safeseniortn.com'
+  },
+
+
+];
+
+const phoneNumbers: ResourceProps[] = [
+  {
+    title: 'Tennessee Adult Protective Services: 1-888-277-8366',
+    description: 'Report suspected abuse, neglect, or exploitation of a vulnerable adult. Available 24/7.',
+    link: 'tel:18882778366'
+  },
+  {
+    title: 'National Elder Fraud Hotline: 1-833-FRAUD-11',
+    description: 'Free reporting support for people age 60 and older, Monday–Friday, 10 a.m.–6 p.m. ET.',
+    link: 'tel:18333728311'
+  },
+
+];
+
+
+const ResourceCard = ({ title, description, link }: ResourceProps) => (
+  <VStack>
+    <Link href={link} style={styles.websiteLink}>{title}</Link>
+    <Text style={styles.description}>{description}</Text>
+  </VStack>
+);
 
 export default function ResourcesView() {
   return <ScrollView style={{ flex: 1 }} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
     <Text style={GlobalStyles.title}>Resources</Text>
     <Text style={GlobalStyles.heading}>Website Links</Text>
-    <Link href="https://checkbeforeyouacttn.org/#resources" style={styles.websiteLink}>Check Before You Act</Link>
-    <Link href="https://www.ic3.gov" style={styles.websiteLink}>FBI Internet Crime Complaint Center</Link>
-    <Link href="https://reportfraud.ftc.gov" style={styles.websiteLink}>Report Fraud Here</Link>
-    <Link href="https://www.aarp.org/money/scams-fraud/about-fraud-watch-network/" style={styles.websiteLink}>AARP Fraud Watch Network</Link>
-    <Link href="https://www.safeseniortn.com" style={styles.websiteLink}>SafeSeniorTN</Link>
+    <FlatList
+      data={websites}
+      renderItem={({ item }) => <ResourceCard {...item} />}
+      keyExtractor={item => item.title}
+      scrollEnabled={false}
+      // numColumns={2}
+    />
     <Text style={GlobalStyles.heading}>Phone Numbers</Text>
-    <Link href="tel:18882778366" style={styles.websiteLink}>Tennessee Adult Protective Services: 1-888-277-8366</Link>
-    <Link href="tel:18333728311" style={styles.websiteLink}>National Elder Fraud Hotline: 1-833-FRAUD-11</Link>
-
-
+    <FlatList
+      data={phoneNumbers}
+      renderItem={({ item }) => <ResourceCard {...item} />}
+      keyExtractor={item => item.title}
+      scrollEnabled={false}
+      // numColumns={2}
+    />
   </ScrollView>;
 }
 
@@ -24,6 +88,10 @@ const styles = StyleSheet.create({
     color: '#0000EE',
     textDecorationLine: 'underline',
     fontSize: 20,
-    paddingBottom: 15,
+    alignSelf: 'flex-start',
+    marginBottom: 10,
+  },
+  description: {
+    marginBottom: 20,
   }
 });
