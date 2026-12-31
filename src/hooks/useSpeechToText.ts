@@ -1,6 +1,10 @@
-import { ExpoSpeechRecognitionModule, type ExpoSpeechRecognitionOptions } from "expo-speech-recognition";
+import { isRunningInExpoGo } from 'expo';
+import { type ExpoSpeechRecognitionOptions } from "expo-speech-recognition";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
+
+// Speech recognition doesn't work on Expo Go 
+const isExpoGo = isRunningInExpoGo();
 
 export enum SpeechStatus {
   IDLE,
@@ -30,6 +34,21 @@ const RECOGNITION_OPTIONS: ExpoSpeechRecognitionOptions = {
 export function useSpeechToText(onTranscript: (text: string) => void) {
   const [status, setStatus] = useState<SpeechStatus>(SpeechStatus.IDLE);
   const [error, setError] = useState<string | null>(null);
+
+  // console.log(isExpoGo);
+  // console.log(Constants.executionEnvironment);
+  if (isExpoGo) {
+    return {
+      status: SpeechStatus.IDLE,
+      error: "Expo Go doesn't support speech recognition.",
+      supported: false,
+      start: () => {},
+      stop: () => {},
+    }
+  }
+
+  const { ExpoSpeechRecognitionModule }: typeof import("expo-speech-recognition") = require("expo-speech-recognition");
+
   const [supported] = useState(
     () => ExpoSpeechRecognitionModule?.isRecognitionAvailable() ?? false
   );
