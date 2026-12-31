@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
+import { FontAwesome5 } from '@react-native-vector-icons/fontawesome5';
 
 export default function RootLayout() {
   const isWeb = Platform.OS === 'web';
@@ -10,14 +11,20 @@ export default function RootLayout() {
         <Tabs.Screen
           name="index"
           options={{
-            title: "Home"
+            title: "Home",
+            tabBarIcon: ({ color }) => (
+              <FontAwesome5 name="home" iconStyle="solid" color={color} />
+            ),
           }}
         />
 
         <Tabs.Screen
           name="resources"
           options={{
-            title: "Resources"
+            title: "Resources",
+            tabBarIcon: ({ color }) => (
+              <FontAwesome5 name="book" iconStyle="solid" color={color} />
+            ),
           }}
         />
       </Tabs>

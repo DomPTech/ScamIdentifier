@@ -3,6 +3,7 @@ import { VStack } from '../../components/Stack';
 import { GlobalStyles } from '@/styles';
 import { Link, type Href } from 'expo-router';
 import Grid from '@/components/Grid';
+import { FontAwesome5 } from '@react-native-vector-icons/fontawesome5';
 
 interface ResourceProps {
   title: string;
@@ -55,12 +56,21 @@ const phoneNumbers: ResourceProps[] = [
 ];
 
 
-const ResourceCard = ({ title, description, link }: ResourceProps) => (
-  <VStack style={styles.card}>
-    <Link href={link} style={styles.websiteLink}>{title + " " + (link.toString().includes('tel') ? '☎︎' : '→')}</Link>
+const ResourceCard = ({ title, description, link }: ResourceProps) => {
+  const isPhoneNumber = link.toString().includes('tel');
+  return (<VStack style={styles.card}>
+    <Link href={link} style={styles.websiteLink}>
+      {title + ' '}
+      <FontAwesome5
+        name={isPhoneNumber ? 'phone' : 'arrow-right'}
+        color='#0000EE'
+        size={20}
+        iconStyle='solid'
+      />
+    </Link>
     <Text style={styles.description}>{description}</Text>
-  </VStack>
-);
+  </VStack>);
+};
 
 export default function ResourcesView() {
   return <ScrollView style={{ flex: 1 }} contentContainerStyle={GlobalStyles.container} keyboardShouldPersistTaps="handled">
