@@ -4,7 +4,9 @@ import { MirageHost } from "../models/mirage";
 export default function RootLayout() {
   return (
     <>
-      <Stack screenOptions={{ headerShown: false }}/>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
       <MirageHost />
     </>
   );

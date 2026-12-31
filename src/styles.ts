@@ -3,10 +3,11 @@ import { StyleSheet } from "react-native";
 export const GlobalStyles = StyleSheet.create({
   // Layout
   container: {
-    flex: 1,
     alignItems: "center",
-    justifyContent: "center",
-    padding: 10,
+    justifyContent: "flex-start",
+    paddingHorizontal: 10,
+    paddingTop: 50,
+    paddingBottom: 50,
   },
 
   // Typography
@@ -15,6 +16,7 @@ export const GlobalStyles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#000000',
     marginBottom: 10,
+    marginTop: '3%',
   },
   heading: {
     fontSize: 18,
