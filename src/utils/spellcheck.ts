@@ -25,14 +25,27 @@ function getSpell() {
   return promise;
 }
 
-// Splits a sentence and returns the number of mispelled words
-// TODO: handle punctuation
-export default async function spellcheckSentence(sentence: string): Promise<number> {
+// Splits a sentence into tokens
+// I think this still has some issues with things like "U.S."
+function tokenize(sentence: string): string[] {
+  const trailingPunctuation = new RegExp("[.,!?;:]+$");
+
+  return sentence
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => token.replace(trailingPunctuation, ""));
+}
+
+// Returns the number of misspelled words in a passage
+export default async function spellcheckPassage(passage: string): Promise<number> {
   const spell = await getSpell();
   let errors = 0;
+  
+  const tokens = tokenize(passage);
 
-  for (const word of sentence.split(" ")) {
-    const cleaned = word.trim();
+  for (const token of tokens) {
+    const cleaned = token.trim();
     if (!cleaned) continue;
     if (!spell.correct(cleaned)) {
       errors++;
