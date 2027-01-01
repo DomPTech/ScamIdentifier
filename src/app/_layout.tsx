@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { MirageHost } from "../models/mirage";
+import { MirageHost } from "@/models/mirage";
 
 export default function RootLayout() {
   return (

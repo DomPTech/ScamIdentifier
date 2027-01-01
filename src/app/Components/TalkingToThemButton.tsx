@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Dimensions, Pressable, StyleSheet, Text } from 'react-native';
-import { HStack, VStack } from '../../components/Stack';
+import { HStack, VStack } from '@/components/Stack';
 
 interface Props {
     onPress: () => void;

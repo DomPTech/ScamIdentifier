@@ -1,5 +1,5 @@
 import { Text, ScrollView, StyleSheet } from 'react-native';
-import { VStack } from '../../components/Stack';
+import { VStack } from '@/components/Stack';
 import { GlobalStyles } from '@/styles';
 import { Link, type Href } from 'expo-router';
 import Grid from '@/components/Grid';

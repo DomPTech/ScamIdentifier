@@ -1,5 +1,5 @@
 import { Pressable, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import type { ImageStatus } from '../../hooks/useImageToText';
+import type { ImageStatus } from '@/hooks/useImageToText';
 
 interface Props {
     status: ImageStatus;

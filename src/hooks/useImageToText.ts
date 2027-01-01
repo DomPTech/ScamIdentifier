@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
-import { analyzeImage } from '../models/mirage';
+import { analyzeImage } from '@/models/mirage';
 
 export type ImageStatus = 'idle' | 'scanning';
 

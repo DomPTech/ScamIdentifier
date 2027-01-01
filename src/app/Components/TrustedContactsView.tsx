@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, FlatList, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { HStack, VStack } from '../../components/Stack';
-import { addContact, getContacts, MAX_CONTACTS, removeContact, TrustedContact } from '../../storage/trustedContacts';
-import { GlobalStyles } from '../../styles';
+import { HStack, VStack } from '@/components/Stack';
+import { addContact, getContacts, MAX_CONTACTS, removeContact, TrustedContact } from '@/storage/trustedContacts';
+import { GlobalStyles } from '@/styles';
 
 interface Props {
   message: string;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { SpeechStatus } from '../../hooks/useSpeechToText';
+import { SpeechStatus } from '@/hooks/useSpeechToText';
 
 interface Props {
     status: SpeechStatus;

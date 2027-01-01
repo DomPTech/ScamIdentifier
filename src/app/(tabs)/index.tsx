@@ -1,18 +1,18 @@
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions } from "react-native";
-import { HStack, VStack } from '../../components/Stack';
-import { useImageToText } from '../../hooks/useImageToText';
-import { useSpeechToText } from '../../hooks/useSpeechToText';
-import { ScamClassifier } from '../../models/ScamClassifier';
-import { scoreHardPositives } from '../../models/ScamSignals';
+import { HStack, VStack } from '@/components/Stack';
+import { useImageToText } from '@/hooks/useImageToText';
+import { useSpeechToText } from '@/hooks/useSpeechToText';
+import { ScamClassifier } from '@/models/ScamClassifier';
+import { scoreHardPositives } from '@/models/ScamSignals';
 // import urlTest from '../utils/urlTest';
-import { GlobalStyles } from '../../styles';
-import ImageToTextButton from '../Components/ImageToTextButton';
-import SpeechToTextButton from '../Components/SpeechToTextButton';
-import TalkingToThemButton from '../Components/TalkingToThemButton';
-import TalkingToThemView from '../Components/TalkingToThemView';
-import TrustedContactsView from '../Components/TrustedContactsView';
+import { GlobalStyles } from '@/styles';
+import ImageToTextButton from '@/app/Components/ImageToTextButton';
+import SpeechToTextButton from '@/app/Components/SpeechToTextButton';
+import TalkingToThemButton from '@/app/Components/TalkingToThemButton';
+import TalkingToThemView from '@/app/Components/TalkingToThemView';
+import TrustedContactsView from '@/app/Components/TrustedContactsView';
 
 export default function Index() {
   const [text, setText] = useState('');

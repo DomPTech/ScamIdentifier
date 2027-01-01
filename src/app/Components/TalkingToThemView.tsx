@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { VStack } from '../../components/Stack';
-import { GlobalStyles } from '../../styles';
+import { VStack } from '@/components/Stack';
+import { GlobalStyles } from '@/styles';
 
 interface Props {
     onClose: () => void;
