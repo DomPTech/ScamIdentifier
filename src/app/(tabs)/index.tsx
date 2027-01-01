@@ -7,6 +7,7 @@ import { useSpeechToText } from '@/hooks/useSpeechToText';
 import { ScamClassifier } from '@/models/ScamClassifier';
 import { scoreHardPositives } from '@/models/ScamSignals';
 // import urlTest from '../utils/urlTest';
+import spellcheckPassage from '@/utils/spellcheck';
 import { GlobalStyles } from '@/styles';
 import ImageToTextButton from '@/app/Components/ImageToTextButton';
 import SpeechToTextButton from '@/app/Components/SpeechToTextButton';
@@ -30,7 +31,13 @@ export default function Index() {
     if (inputText.trim().length !== 0) {
       const result = classifier.predict(inputText);
       const hardPositives = scoreHardPositives(inputText);
-      const score = result.score + hardPositives.score;
+      let spellcheckScore = 0;
+      spellcheckPassage(inputText).then((numMistakes) => {
+        console.log(numMistakes);
+        spellcheckScore = numMistakes;
+      });
+
+      const score = result.score + hardPositives.score + spellcheckScore;
       // Sigmoid function to convert score to probability
       const prob = 1 / (1 + Math.exp(-score));
       setIsScam(prob >= 0.5);
