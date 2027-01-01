@@ -7,6 +7,7 @@ import { useSpeechToText } from '@/hooks/useSpeechToText';
 import { ScamClassifier } from '@/models/ScamClassifier';
 import { scoreHardPositives } from '@/models/ScamSignals';
 // import urlTest from '../utils/urlTest';
+import spellcheckSentence from '@/utils/spellcheck';
 import { GlobalStyles } from '@/styles';
 import ImageToTextButton from '@/app/Components/ImageToTextButton';
 import SpeechToTextButton from '@/app/Components/SpeechToTextButton';
@@ -26,6 +27,9 @@ export default function Index() {
 
   const handleTextChange = useCallback((inputText: string) => {
     setText(inputText);
+    spellcheckSentence(inputText).then((numMistakes) => {
+      console.log(numMistakes);
+    });
 
     if (inputText.trim().length !== 0) {
       const result = classifier.predict(inputText);
