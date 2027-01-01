@@ -25,17 +25,18 @@ export default function Index() {
 
   const classifier = useMemo(() => ScamClassifier.fromBundled(), []);
 
-  const handleTextChange = useCallback((inputText: string) => {
+  const handleTextChange = useCallback(async (inputText: string) => {
     setText(inputText);
 
     if (inputText.trim().length !== 0) {
       const result = classifier.predict(inputText);
       const hardPositives = scoreHardPositives(inputText);
       let spellcheckScore = 0;
-      spellcheckPassage(inputText).then((numMistakes) => {
-        console.log(numMistakes);
-        spellcheckScore = numMistakes;
-      });
+      try {
+        spellcheckScore = await spellcheckPassage(inputText);
+      } catch {
+        spellcheckScore = 0;
+      }
 
       const score = result.score + hardPositives.score + spellcheckScore;
       // Sigmoid function to convert score to probability
